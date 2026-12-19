@@ -44,7 +44,7 @@ subprojects {
     apply(plugin = "com.lagradost.cloudstream3.gradle")
 
     cloudstream {
-        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "https://github.com/user/bkup")
+        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "https://github.com/blackravenbackup-design/bkup")
         authors = listOf("bkup")
     }
 
