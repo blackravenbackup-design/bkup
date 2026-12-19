@@ -38,9 +38,20 @@ git branch -M main
 git push -u origin main
 if errorlevel 1 (
     echo.
-    echo Push failed. Make sure the empty repo "%REPO_URL%" exists on GitHub and you are signed in.
-    pause
-    exit /b 1
+    echo Push was rejected (your GitHub repo probably has an initial README/commit).
+    set /p FORCE_PUSH="Overwrite remote main branch with local extension? (y/n): "
+    if /i "!FORCE_PUSH!"=="y" (
+        git push -u origin main --force
+        if errorlevel 1 (
+            echo Force push failed.
+            pause
+            exit /b 1
+        )
+    ) else (
+        echo Cancelled.
+        pause
+        exit /b 1
+    )
 )
 
 echo.
